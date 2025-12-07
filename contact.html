@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html class="no-js" lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>İletişim - KOÜ Kitap ve Not Paylaşım</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="assets/images/favicon.svg"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/LineIcons.2.0.css" />
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <link rel="stylesheet" href="assets/css/tiny-slider.css" />
+    <link rel="stylesheet" href="assets/css/glightbox.min.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <style>
+      .single-contact-info-card {
+        background: #fff;
+        padding: 40px 30px;
+        text-align: center;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        transition: all 0.4s ease;
+        border-bottom: 4px solid transparent;
+        height: 100%;
+      }
+      .single-contact-info-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 130, 65, 0.15);
+        border-bottom: 4px solid #008241;
+      }
+      .single-contact-info-card .icon {
+        width: 70px;
+        height: 70px;
+        line-height: 70px;
+        background: #f0fdf4;
+        color: #008241;
+        border-radius: 50%;
+        font-size: 30px;
+        margin: 0 auto 20px;
+        transition: 0.3s;
+      }
+      .single-contact-info-card:hover .icon {
+        background: #008241;
+        color: #fff;
+      }
+      .single-contact-info-card h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #333;
+      }
+      .single-contact-info-card p,
+      .single-contact-info-card a {
+        color: #666;
+        text-decoration: none;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .estetik-input {
+        background-color: #f8f9fa;
+        border: 1px solid #eee;
+        padding: 15px 20px;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: all 0.3s;
+        width: 100%;
+      }
+      .estetik-input:focus {
+        background-color: #fff;
+        border-color: #008241;
+        box-shadow: 0 0 0 4px rgba(0, 130, 65, 0.1);
+        outline: none;
+      }
+
+      .btn:hover {
+        background-color: #006633 !important;
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="preloader">
+      <div class="preloader-inner">
+        <div class="preloader-icon">
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <header class="header navbar-area">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-12">
+            <div class="nav-inner">
+              <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="index.html">
+                  <img
+                    src="assets/images/logo/kounot.png"
+                    alt="KOÜNOT"
+                    style="width: 150px"
+                  />
+                </a>
+                <button
+                  class="navbar-toggler mobile-menu-btn"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbarSupportedContent"
+                  aria-controls="navbarSupportedContent"
+                  aria-expanded="false"
+                  aria-label="Toggle navigation"
+                >
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                </button>
+                <div
+                  class="collapse navbar-collapse sub-menu-bar"
+                  id="navbarSupportedContent"
+                >
+                  <ul id="nav" class="navbar-nav me-auto">
+                    <li class="nav-item">
+                      <a
+                        class="active"
+                        href="index.html"
+                        aria-label="Toggle navigation"
+                        >Ana Sayfa</a
+                      >
+                    </li>
+                    <li class="nav-item">
+                      <a
+                        class="dd-menu collapsed"
+                        href="javascript:void(0)"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#submenu-bolumler"
+                        >Bölümler</a
+                      >
+                      <ul class="sub-menu collapse" id="submenu-bolumler">
+                        <li class="nav-item">
+                          <a href="category.html">Tüm İlanlar</a>
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Bilişim Sistemleri Müh."
+                            >Bilişim Sistemleri Müh.</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Biyomedikal Mühendisliği"
+                            >Biyomedikal Mühendisliği</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Otomotiv Mühendisliği"
+                            >Otomotiv Mühendisliği</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Enerji Sistemleri Müh."
+                            >Enerji Sistemleri Müh.</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="nav-item">
+                      <a href="about-us.html" aria-label="Toggle navigation"
+                        >Hakkımızda</a
+                      >
+                    </li>
+
+                    <li class="nav-item">
+                      <a href="contact.html">İletişim</a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="login-button" id="guest-panel">
+                  <ul>
+                    <li>
+                      <a href="login.html"
+                        ><i class="lni lni-enter"></i> Giriş Yap</a
+                      >
+                    </li>
+                    <li>
+                      <a href="register.html"
+                        ><i class="lni lni-user"></i> Kayıt Ol</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="login-button" id="user-panel" style="display: none">
+                  <ul>
+                    <li>
+                      <a
+                        href="javascript:void(0)"
+                        style="color: #008241; font-weight: bold"
+                      >
+                        <i class="lni lni-user"></i> Merhaba, Öğrenci
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="javascript:void(0)"
+                        onclick="cikisYap()"
+                        style="color: #dc3545"
+                      >
+                        <i class="lni lni-exit"></i> Çıkış
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="button header-button">
+                  <a
+                    href="post-item.html"
+                    class="btn"
+                    style="background-color: #004221"
+                    >İlan/Not Ekle</a
+                  >
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="breadcrumbs">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 col-md-6 col-12">
+            <div class="breadcrumbs-content">
+              <h1 class="page-title">İletişim</h1>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-6 col-12">
+            <ul class="breadcrumb-nav">
+              <li><a href="index.html">Ana Sayfa</a></li>
+              <li>İletişim</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section
+      id="contact-us"
+      class="contact-us section"
+      style="background-color: #f9f9f9; padding: 80px 0"
+    >
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-4 col-md-4 col-12 mb-4">
+            <div class="single-contact-info-card">
+              <div class="icon"><i class="lni lni-map-marker"></i></div>
+              <h3>Adresimiz</h3>
+              <p>
+                Kocaeli Üniversitesi, Umuttepe Kampüsü<br />Teknoloji Fakültesi,
+                B Blok
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-4 col-12 mb-4">
+            <div class="single-contact-info-card">
+              <div class="icon"><i class="lni lni-phone"></i></div>
+              <h3>Telefon</h3>
+              <p>+90 (262) 303 10 00<br />Hafta içi: 09:00 - 17:00</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-4 col-12 mb-4">
+            <div class="single-contact-info-card">
+              <div class="icon"><i class="lni lni-envelope"></i></div>
+              <h3>E-Posta</h3>
+              <p>
+                <a href="mailto:destek@kounot.com">destek@kounot.com</a><br /><a
+                  href="mailto:info@kounot.com"
+                  >info@kounot.com</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="contact-head"
+          style="
+            background: #fff;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+          "
+        >
+          <div class="row">
+            <div class="col-12 text-center mb-5">
+              <h2
+                style="
+                  font-size: 32px;
+                  font-weight: 700;
+                  color: #008241;
+                  margin-bottom: 15px;
+                "
+              >
+                Bize Ulaşın
+              </h2>
+              <p style="color: #666; max-width: 600px; margin: 0 auto">
+                Bir sorunuz mu var? Veya bir hata mı bildirmek istiyorsunuz?
+                Aşağıdaki formu doldurarak bize mesaj gönderebilirsiniz.
+              </p>
+            </div>
+          </div>
+
+          <div class="row justify-content-center">
+            <div class="col-lg-10 col-12">
+              <form
+                class="form"
+                method="post"
+                action="javascript:void(0);"
+                onsubmit="mesajGonder()"
+              >
+                <div class="row">
+                  <div class="col-lg-6 col-12">
+                    <div class="form-group mb-4">
+                      <label
+                        style="
+                          font-weight: 600;
+                          color: #333;
+                          margin-bottom: 8px;
+                          display: block;
+                        "
+                        >Adınız Soyadınız</label
+                      >
+                      <input
+                        name="name"
+                        type="text"
+                        class="form-control estetik-input"
+                        placeholder="Ad Soyad"
+                        required="required"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-lg-6 col-12">
+                    <div class="form-group mb-4">
+                      <label
+                        style="
+                          font-weight: 600;
+                          color: #333;
+                          margin-bottom: 8px;
+                          display: block;
+                        "
+                        >Konu</label
+                      >
+                      <input
+                        name="subject"
+                        type="text"
+                        class="form-control estetik-input"
+                        placeholder="Konu Başlığı"
+                        required="required"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-group mb-4">
+                      <label
+                        style="
+                          font-weight: 600;
+                          color: #333;
+                          margin-bottom: 8px;
+                          display: block;
+                        "
+                        >E-Posta Adresiniz</label
+                      >
+                      <input
+                        name="email"
+                        type="email"
+                        class="form-control estetik-input"
+                        placeholder="ornek@email.com"
+                        required="required"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-group mb-4">
+                      <label
+                        style="
+                          font-weight: 600;
+                          color: #333;
+                          margin-bottom: 8px;
+                          display: block;
+                        "
+                        >Mesajınız</label
+                      >
+                      <textarea
+                        name="message"
+                        class="form-control estetik-input"
+                        placeholder="Buraya yazın..."
+                        rows="6"
+                        required="required"
+                      ></textarea>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-group text-center">
+                      <button
+                        type="submit"
+                        class="btn btn-lg"
+                        style="
+                          background-color: #008241;
+                          color: white;
+                          padding: 15px 50px;
+                          border-radius: 50px;
+                          font-weight: 600;
+                          transition: 0.3s;
+                          border: none;
+                          box-shadow: 0 5px 15px rgba(0, 130, 65, 0.3);
+                        "
+                      >
+                        Mesajı Gönder
+                        <i
+                          class="lni lni-telegram-original"
+                          style="margin-left: 5px"
+                        ></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="map-section">
+      <div class="map-container">
+        <div class="mapouter">
+          <div class="gmap_canvas">
+            <iframe
+              width="100%"
+              height="450"
+              id="gmap_canvas"
+              src="https://maps.google.com/maps?q=Kocaeli%20Üniversitesi%20Teknoloji%20Fakültesi&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              frameborder="0"
+              scrolling="no"
+              marginheight="0"
+              marginwidth="0"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer mobile-app">
+                <h3>Hakkımızda</h3>
+                <p style="color: #fff; margin-bottom: 20px">
+                  Kocaeli Üniversitesi öğrencileri için geliştirilmiş, not ve
+                  kitap paylaşım platformudur. Eğitimde fırsat eşitliği için
+                  paylaşıyoruz.
+                </p>
+                <div class="app-button">
+                  <a href="javascript:void(0)" class="btn">
+                    <i class="lni lni-play-store"></i>
+                    <span class="text">
+                      <span class="small-text">İndirin</span>
+                      Google Play
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-link">
+                <h3>Hızlı Erişim</h3>
+                <ul>
+                  <li><a href="index.html">Ana Sayfa</a></li>
+                  <li><a href="about-us.html">Hakkımızda</a></li>
+                  <li><a href="javascript:void(0)">Duyurular</a></li>
+                  <li><a href="contact.html">İletişim</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-link">
+                <h3>Popüler Bölümler</h3>
+                <ul>
+                  <li>
+                    <a href="javascript:void(0)">Bilişim Sistemleri Müh.</a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)">Biyomedikal Mühendisliği</a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)">Otomotiv Mühendisliği</a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                      >Enerji Sistemleri Mühendisliği</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-contact">
+                <h3>İletişim</h3>
+                <ul>
+                  <li>
+                    <i class="lni lni-map-marker"></i> Kocaeli Üniversitesi,
+                    Umuttepe Kampüsü<br />Teknoloji Fakültesi, B Blok
+                  </li>
+                  <li><i class="lni lni-phone"></i> +90 (262) 303 10 00</li>
+                  <li>
+                    <i class="lni lni-envelope"></i> destek@koupaylasim.com
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="inner">
+            <div class="row">
+              <div class="col-12">
+                <div class="content">
+                  <p class="copyright-text">
+                    © 2025 KOÜNOT - Tasarım: Havva Nur Bülbül
+                    <span style="margin: 0 10px">|</span>
+                    <a
+                      href="admin.html"
+                      style="
+                        color: #888;
+                        font-size: 12px;
+                        text-decoration: none;
+                      "
+                      >Yönetici Girişi</a
+                    >
+                  </p>
+                  <ul class="footer-social">
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-facebook-filled"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-twitter-original"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-instagram"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-linkedin-original"></i
+                      ></a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <a href="#" class="scroll-top btn-hover">
+      <i class="lni lni-chevron-up"></i>
+    </a>
+
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/tiny-slider.js"></script>
+    <script src="assets/js/glightbox.min.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script>
+      function mesajGonder() {
+        alert(
+          "Teşekkürler! Mesajınız Müşteri İlişkileri Temsilcisine iletilmiştir. En kısa sürede dönüş yapılacaktır."
+        );
+      }
+    </script>
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        var myCarousel = document.querySelector("#anaSlider");
+        var carousel = new bootstrap.Carousel(myCarousel, {
+          interval: 5000,
+          ride: "carousel",
+          pause: false,
+        });
+        console.log("Slider zorla başlatıldı.");
+      });
+    </script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const isLogged = localStorage.getItem("girisYapti");
+        if (isLogged === "true") {
+          document.getElementById("guest-panel").style.display = "none";
+          document.getElementById("user-panel").style.display = "block";
+        } else {
+          document.getElementById("guest-panel").style.display = "block";
+          document.getElementById("user-panel").style.display = "none";
+        }
+      });
+
+      function cikisYap() {
+        localStorage.removeItem("girisYapti");
+        location.reload();
+      }
+    </script>
+  </body>
+</html>

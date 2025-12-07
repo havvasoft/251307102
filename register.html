@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html class="no-js" lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Kayıt Ol - KOÜNOT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="assets/images/favicon.svg"
+    />
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/LineIcons.2.0.css" />
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <link rel="stylesheet" href="assets/css/tiny-slider.css" />
+    <link rel="stylesheet" href="assets/css/glightbox.min.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+    <style>
+      .register-card {
+        background: #fff;
+        padding: 50px 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        border-top: 5px solid #008241;
+      }
+
+      .register-card h3 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 10px;
+      }
+      .register-card p {
+        color: #666;
+        margin-bottom: 30px;
+      }
+
+      .form-control {
+        height: 50px;
+        border-radius: 8px;
+        border: 1px solid #eee;
+        padding-left: 20px;
+        font-size: 15px;
+        background-color: #f9f9f9;
+        transition: all 0.3s;
+      }
+      .form-control:focus {
+        background-color: #fff;
+        border-color: #008241;
+        box-shadow: 0 0 0 4px rgba(0, 130, 65, 0.1);
+      }
+
+      .btn-register {
+        background-color: #008241;
+        color: #fff;
+        font-weight: 600;
+        padding: 12px;
+        border-radius: 50px;
+        width: 100%;
+        transition: 0.3s;
+        border: none;
+        font-size: 16px;
+        box-shadow: 0 5px 15px rgba(0, 130, 65, 0.3);
+      }
+      .btn-register:hover {
+        background-color: #006633;
+        transform: translateY(-2px);
+        color: #fff;
+      }
+      .alt-option {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 14px;
+        color: #888;
+      }
+      .alt-option a {
+        color: #008241;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="preloader">
+      <div class="preloader-inner">
+        <div class="preloader-icon">
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <header class="header navbar-area">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-12">
+            <div class="nav-inner">
+              <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="index.html">
+                  <img
+                    src="assets/images/logo/kounot.png"
+                    alt="KOÜNOT"
+                    style="width: 150px"
+                  />
+                </a>
+                <button
+                  class="navbar-toggler mobile-menu-btn"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbarSupportedContent"
+                  aria-controls="navbarSupportedContent"
+                  aria-expanded="false"
+                  aria-label="Toggle navigation"
+                >
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                </button>
+                <div
+                  class="collapse navbar-collapse sub-menu-bar"
+                  id="navbarSupportedContent"
+                >
+                  <ul id="nav" class="navbar-nav me-auto">
+                    <li class="nav-item"><a href="index.html">Ana Sayfa</a></li>
+
+                    <li class="nav-item">
+                      <a
+                        class="dd-menu collapsed"
+                        href="javascript:void(0)"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#submenu-bolumler"
+                        >Bölümler</a
+                      >
+                      <ul class="sub-menu collapse" id="submenu-bolumler">
+                        <li class="nav-item">
+                          <a href="category.html">Tüm İlanlar</a>
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Bilişim Sistemleri Müh."
+                            >Bilişim Sistemleri Müh.</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Biyomedikal Mühendisliği"
+                            >Biyomedikal Mühendisliği</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Otomotiv Mühendisliği"
+                            >Otomotiv Mühendisliği</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Enerji Sistemleri Müh."
+                            >Enerji Sistemleri Müh.</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+
+                    <li class="nav-item">
+                      <a href="about-us.html">Hakkımızda</a>
+                    </li>
+                    <li class="nav-item">
+                      <a href="contact.html">İletişim</a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="login-button" id="guest-panel">
+                  <ul>
+                    <li>
+                      <a href="login.html"
+                        ><i class="lni lni-enter"></i> Giriş Yap</a
+                      >
+                    </li>
+                    <li>
+                      <a href="register.html"
+                        ><i class="lni lni-user"></i> Kayıt Ol</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="login-button" id="user-panel" style="display: none">
+                  <ul>
+                    <li>
+                      <a
+                        href="javascript:void(0)"
+                        style="color: #008241; font-weight: bold"
+                        ><i class="lni lni-user"></i> Merhaba, Öğrenci</a
+                      >
+                    </li>
+                    <li>
+                      <a
+                        href="javascript:void(0)"
+                        onclick="cikisYap()"
+                        style="color: #dc3545"
+                        ><i class="lni lni-exit"></i> Çıkış</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="button header-button">
+                  <a href="post-item.html" class="btn">İlan/Not Ekle</a>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="breadcrumbs">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 col-md-6 col-12">
+            <div class="breadcrumbs-content">
+              <h1 class="page-title">Kayıt Ol</h1>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-6 col-12">
+            <ul class="breadcrumb-nav">
+              <li><a href="index.html">Ana Sayfa</a></li>
+              <li>Kayıt Ol</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section
+      class="login section"
+      style="background-color: #f4f7f6; padding: 100px 0"
+    >
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 col-md-8 col-12">
+            <div class="register-card">
+              <div class="text-center">
+                <img
+                  src="assets/images/logo/kounot.png"
+                  alt="Logo"
+                  style="width: 120px; margin-bottom: 20px"
+                />
+                <h3>Aramıza Katılın</h3>
+                <p>
+                  Ücretsiz hesap oluşturarak notlara erişin ve paylaşım yapın.
+                </p>
+              </div>
+
+              <form
+                class="row"
+                action="javascript:void(0);"
+                onsubmit="kayitOl()"
+              >
+                <div class="col-12 mb-3">
+                  <label style="font-weight: 600; margin-bottom: 5px"
+                    >Adınız Soyadınız</label
+                  >
+                  <input
+                    class="form-control"
+                    type="text"
+                    required
+                    placeholder="Ad Soyad"
+                  />
+                </div>
+
+                <div class="col-12 mb-3">
+                  <label style="font-weight: 600; margin-bottom: 5px"
+                    >Öğrenci E-Postası</label
+                  >
+                  <input
+                    class="form-control"
+                    type="email"
+                    required
+                    placeholder="ogrenci@kocaeli.edu.tr"
+                  />
+                </div>
+
+                <div class="col-lg-6 col-12 mb-3">
+                  <label style="font-weight: 600; margin-bottom: 5px"
+                    >Şifre</label
+                  >
+                  <input
+                    class="form-control"
+                    type="password"
+                    required
+                    placeholder="********"
+                  />
+                </div>
+
+                <div class="col-lg-6 col-12 mb-3">
+                  <label style="font-weight: 600; margin-bottom: 5px"
+                    >Şifre Tekrar</label
+                  >
+                  <input
+                    class="form-control"
+                    type="password"
+                    required
+                    placeholder="********"
+                  />
+                </div>
+
+                <div class="col-12 mb-4">
+                  <div class="form-check">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="terms"
+                      required
+                    />
+                    <label
+                      class="form-check-label"
+                      for="terms"
+                      style="font-size: 14px"
+                    >
+                      <a href="javascript:void(0)" style="color: #008241"
+                        >Kullanım Koşullarını</a
+                      >
+                      okudum ve kabul ediyorum.
+                    </label>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <button class="btn-register" type="submit">Kayıt Ol</button>
+                </div>
+
+                <div class="col-12 alt-option">
+                  Zaten hesabınız var mı? <a href="login.html">Giriş Yapın</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer mobile-app">
+                <h3>Hakkımızda</h3>
+                <p style="color: #fff; margin-bottom: 20px">
+                  Kocaeli Üniversitesi öğrencileri için geliştirilmiş, not ve
+                  kitap paylaşım platformudur. Eğitimde fırsat eşitliği için
+                  paylaşıyoruz.
+                </p>
+                <div class="app-button">
+                  <a href="javascript:void(0)" class="btn">
+                    <i class="lni lni-play-store"></i>
+                    <span class="text">
+                      <span class="small-text">İndirin</span>
+                      Google Play
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-link">
+                <h3>Hızlı Erişim</h3>
+                <ul>
+                  <li><a href="index.html">Ana Sayfa</a></li>
+                  <li><a href="about-us.html">Hakkımızda</a></li>
+                  <li><a href="javascript:void(0)">Duyurular</a></li>
+                  <li><a href="contact.html">İletişim</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-link">
+                <h3>Popüler Bölümler</h3>
+                <ul>
+                  <li>
+                    <a href="javascript:void(0)">Bilişim Sistemleri Müh.</a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)">Biyomedikal Mühendisliği</a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)">Otomotiv Mühendisliği</a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                      >Enerji Sistemleri Mühendisliği</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-contact">
+                <h3>İletişim</h3>
+                <ul>
+                  <li>
+                    <i class="lni lni-map-marker"></i> Kocaeli Üniversitesi,
+                    Umuttepe Kampüsü<br />Teknoloji Fakültesi, B Blok
+                  </li>
+                  <li><i class="lni lni-phone"></i> +90 (262) 303 10 00</li>
+                  <li>
+                    <i class="lni lni-envelope"></i> destek@koupaylasim.com
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="inner">
+            <div class="row">
+              <div class="col-12">
+                <div class="content">
+                  <p class="copyright-text">
+                    © 2025 KOÜNOT - Tasarım: Havva Nur Bülbül
+                    <span style="margin: 0 10px">|</span>
+                    <a
+                      href="admin.html"
+                      style="
+                        color: #888;
+                        font-size: 12px;
+                        text-decoration: none;
+                      "
+                      >Yönetici Girişi</a
+                    >
+                  </p>
+                  <ul class="footer-social">
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-facebook-filled"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-twitter-original"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-instagram"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-linkedin-original"></i
+                      ></a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script>
+      function kayitOl() {
+        alert(
+          "Tebrikler! Kaydınız başarıyla oluşturuldu. Şimdi giriş yapabilirsiniz."
+        );
+        window.location.href = "login.html";
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const isLogged = localStorage.getItem("girisYapti");
+        if (isLogged === "true") {
+          document.getElementById("guest-panel").style.display = "none";
+          document.getElementById("user-panel").style.display = "block";
+        }
+      });
+
+      function cikisYap() {
+        localStorage.removeItem("girisYapti");
+        location.reload();
+      }
+    </script>
+  </body>
+</html>

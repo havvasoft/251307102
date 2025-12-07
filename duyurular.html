@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html class="no-js" lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>Tüm Duyurular - KOÜNOT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="assets/images/favicon.svg"
+    />
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/LineIcons.2.0.css" />
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <link rel="stylesheet" href="assets/css/tiny-slider.css" />
+    <link rel="stylesheet" href="assets/css/glightbox.min.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+    <style>
+      .single-grid {
+        min-height: 250px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: all 0.3s ease;
+        height: 100%;
+      }
+      .single-grid:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="preloader">
+      <div class="preloader-inner">
+        <div class="preloader-icon">
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+    <header class="header navbar-area">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-12">
+            <div class="nav-inner">
+              <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="index.html">
+                  <img
+                    src="assets/images/logo/kounot.png"
+                    alt="KOÜNOT"
+                    style="width: 150px"
+                  />
+                </a>
+                <button
+                  class="navbar-toggler mobile-menu-btn"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbarSupportedContent"
+                  aria-controls="navbarSupportedContent"
+                  aria-expanded="false"
+                  aria-label="Toggle navigation"
+                >
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                </button>
+                <div
+                  class="collapse navbar-collapse sub-menu-bar"
+                  id="navbarSupportedContent"
+                >
+                  <ul id="nav" class="navbar-nav me-auto">
+                    <li class="nav-item">
+                      <a
+                        class="active"
+                        href="index.html"
+                        aria-label="Toggle navigation"
+                        >Ana Sayfa</a
+                      >
+                    </li>
+                    <li class="nav-item">
+                      <a
+                        class="dd-menu collapsed"
+                        href="javascript:void(0)"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#submenu-bolumler"
+                        >Bölümler</a
+                      >
+                      <ul class="sub-menu collapse" id="submenu-bolumler">
+                        <li class="nav-item">
+                          <a href="category.html">Tüm İlanlar</a>
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Bilişim Sistemleri Müh."
+                            >Bilişim Sistemleri Müh.</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Biyomedikal Mühendisliği"
+                            >Biyomedikal Mühendisliği</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Otomotiv Mühendisliği"
+                            >Otomotiv Mühendisliği</a
+                          >
+                        </li>
+                        <li class="nav-item">
+                          <a href="category.html?bolum=Enerji Sistemleri Müh."
+                            >Enerji Sistemleri Müh.</a
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="nav-item">
+                      <a href="about-us.html" aria-label="Toggle navigation"
+                        >Hakkımızda</a
+                      >
+                    </li>
+
+                    <li class="nav-item">
+                      <a href="contact.html">İletişim</a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="login-button" id="guest-panel">
+                  <ul>
+                    <li>
+                      <a href="login.html"
+                        ><i class="lni lni-enter"></i> Giriş Yap</a
+                      >
+                    </li>
+                    <li>
+                      <a href="register.html"
+                        ><i class="lni lni-user"></i> Kayıt Ol</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="login-button" id="user-panel" style="display: none">
+                  <ul>
+                    <li>
+                      <a
+                        href="javascript:void(0)"
+                        style="color: #008241; font-weight: bold"
+                      >
+                        <i class="lni lni-user"></i> Merhaba, Öğrenci
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="javascript:void(0)"
+                        onclick="cikisYap()"
+                        style="color: #dc3545"
+                      >
+                        <i class="lni lni-exit"></i> Çıkış
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="button header-button">
+                  <a
+                    href="post-item.html"
+                    class="btn"
+                    style="background-color: #004221"
+                    >İlan/Not Ekle</a
+                  >
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="breadcrumbs">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 col-md-6 col-12">
+            <div class="breadcrumbs-content">
+              <h1 class="page-title">Tüm Duyurular</h1>
+            </div>
+          </div>
+          <div class="col-lg-6 col-md-6 col-12">
+            <ul class="breadcrumb-nav">
+              <li><a href="index.html">Ana Sayfa</a></li>
+              <li>Duyurular</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="items-grid section custom-padding">
+      <div class="container">
+        <div class="row" id="duyuru-page-1">
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #dc3545;
+                      color: white;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Önemli</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal1"
+                      >Vize Takvimi Açıklandı</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 15.11.2025
+                  </p>
+                  <p>
+                    Sınav tarihleri ve yerleri belli oldu. Detaylar için
+                    tıklayınız...
+                  </p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal1"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #008241;
+                      color: white;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Biyomedikal</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal2"
+                      >Hastane Semineri</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 14.11.2025
+                  </p>
+                  <p>
+                    Hastane teknolojileri üzerine uzman konuşmacı fakültemizde.
+                  </p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal2"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #0d6efd;
+                      color: white;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Kütüphane</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal3"
+                      >Kütüphane Saatleri</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 12.11.2025
+                  </p>
+                  <p>
+                    Sınav haftası boyunca kütüphanemiz 7/24 hizmet verecektir.
+                  </p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal3"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #0d6efd;
+                      color: white;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Bilişim Müh.</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal4"
+                      >Proje Teslim Tarihi</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 10.11.2025
+                  </p>
+                  <p>Yapay Zeka projesi teslim tarihi 2 hafta uzatılmıştır.</p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal4"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #008241;
+                      color: white;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Enerji</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal5"
+                      >Elektrikli Araçlar</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 08.11.2025
+                  </p>
+                  <p>
+                    TOGG mühendisleri ile batarya teknolojileri üzerine söyleşi.
+                  </p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal5"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #dc3545;
+                      color: white;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Zorunlu</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal6"
+                      >Kariyer Planlama</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 05.11.2025
+                  </p>
+                  <p>
+                    1. Sınıflar için zorunlu olan ders kayıtları başlamıştır.
+                  </p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal6"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" id="duyuru-page-2" style="display: none">
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #0d6efd;
+                      color: white;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Bilişim Sis.</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal7"
+                      >Geleneksel Kodlama Maratonu</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 01.11.2025
+                  </p>
+                  <p>
+                    Bilişim Sistemleri bölümü 48 saatlik Hackathon düzenliyor.
+                    Ödüller büyük!
+                  </p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal7"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #ffc107;
+                      color: #333;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Otomotiv</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal8"
+                      >TOGG Teknik Gezisi</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 28.10.2025
+                  </p>
+                  <p>
+                    Otomotiv Mühendisliği öğrencileri için Gemlik Fabrikası'na
+                    gezi düzenlenecektir.
+                  </p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal8"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #198754;
+                      color: white;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Enerji Sis.</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal9"
+                      >Yenilenebilir Enerji Paneli</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 25.10.2025
+                  </p>
+                  <p>
+                    Rüzgar ve Güneş enerjisi sistemlerinin geleceği konuşulacak.
+                  </p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal9"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #008241;
+                      color: white;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Biyomedikal</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal10"
+                      >Medikal Cihaz Tasarım Yarışması</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 20.10.2025
+                  </p>
+                  <p>
+                    Kendi protezini tasarla! Biyomedikal bölümü ödüllü yarışması
+                    başlıyor.
+                  </p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal10"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #6f42c1;
+                      color: white;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Seminer</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal11"
+                      >Siber Güvenlik Farkındalık Eğitimi</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 18.10.2025
+                  </p>
+                  <p>Tüm bölümlere açık, sertifikalı siber güvenlik eğitimi.</p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal11"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 col-12 mb-4">
+            <div
+              class="single-grid"
+              style="
+                border: 1px solid #eee;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+              "
+            >
+              <div class="content">
+                <div class="top-content">
+                  <a
+                    href="javascript:void(0)"
+                    class="tag"
+                    style="
+                      background: #fd7e14;
+                      color: white;
+                      padding: 5px 10px;
+                      border-radius: 5px;
+                    "
+                    >Etkinlik</a
+                  >
+                  <h3 class="title" style="margin-top: 10px">
+                    <a
+                      href="javascript:void(0)"
+                      data-bs-toggle="modal"
+                      data-bs-target="#duyuruModal12"
+                      >Mühendislik Kulüpleri Tanıtım Günü</a
+                    >
+                  </h3>
+                  <p class="update-time" style="margin-bottom: 10px">
+                    <i class="lni lni-calendar"></i> 15.10.2025
+                  </p>
+                  <p>
+                    Teknoloji Fakültesi bahçesinde kulüp standları açılıyor.
+                  </p>
+                </div>
+                <div class="bottom-content mt-3">
+                  <button
+                    class="btn btn-sm w-100"
+                    data-bs-toggle="modal"
+                    data-bs-target="#duyuruModal12"
+                    style="background-color: #008241; color: white"
+                  >
+                    Oku
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12">
+            <div class="pagination center">
+              <ul class="pagination-list">
+                <li>
+                  <a href="javascript:void(0)" onclick="sayfaDegis(1)"
+                    ><i class="lni lni-arrow-left"></i
+                  ></a>
+                </li>
+                <li class="active" id="btn-1">
+                  <a href="javascript:void(0)" onclick="sayfaDegis(1)">1</a>
+                </li>
+                <li id="btn-2">
+                  <a href="javascript:void(0)" onclick="sayfaDegis(2)">2</a>
+                </li>
+                <li>
+                  <a href="javascript:void(0)" onclick="sayfaDegis(2)"
+                    ><i class="lni lni-arrow-right"></i
+                  ></a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal fade" id="duyuruModal1" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #dc3545; color: white">
+            <h5 class="modal-title">Vize Takvimi</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Sınavlar 17 Kasım'da başlıyor. Detaylı PDF ekte.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="duyuruModal2" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #008241; color: white">
+            <h5 class="modal-title">Biyomedikal Semineri</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Hastane teknolojileri üzerine uzman konuşmacı.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="duyuruModal3" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #0d6efd; color: white">
+            <h5 class="modal-title">Kütüphane</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body"><p>7/24 Açık ve çorba ikramı var.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="duyuruModal4" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #0d6efd; color: white">
+            <h5 class="modal-title">Proje Teslimi</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Yapay Zeka projesi 2 hafta uzatıldı.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="duyuruModal5" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #008241; color: white">
+            <h5 class="modal-title">Enerji Semineri</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Elektrikli araçlar konulu seminer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="duyuruModal6" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #dc3545; color: white">
+            <h5 class="modal-title">Zorunlu Ders</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Kariyer planlama dersine kayıt olmayı unutmayın.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="duyuruModal7" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #0d6efd; color: white">
+            <h5 class="modal-title">Hackathon Başlıyor</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Bilişim Sistemleri Mühendisliği öğrencileri için 48 saatlik
+              kodlama maratonu. Takımını kur gel!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="duyuruModal8" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #ffc107; color: #333">
+            <h5 class="modal-title">TOGG Gezisi</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Otomotiv Mühendisliği 3. ve 4. sınıflar için teknik gezi.
+              Kontenjan sınırlıdır.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="duyuruModal9" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #198754; color: white">
+            <h5 class="modal-title">Enerji Paneli</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Geleceğin enerji sistemleri üzerine uzmanlar konuşuyor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="duyuruModal10" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #008241; color: white">
+            <h5 class="modal-title">Tasarım Yarışması</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Medikal cihaz tasarımlarınızı yarıştırın, büyük ödülü kazanın.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="duyuruModal11" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #6f42c1; color: white">
+            <h5 class="modal-title">Siber Güvenlik</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Beyaz şapkalı hackerlık ve ağ güvenliği üzerine temel eğitim.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="duyuruModal12" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #fd7e14; color: white">
+            <h5 class="modal-title">Kulüp Tanıtımları</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              IEEE, Siber Güvenlik, Yapay Zeka ve daha birçok kulüp seni
+              bekliyor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer mobile-app">
+                <h3>Hakkımızda</h3>
+                <p style="color: #fff; margin-bottom: 20px">
+                  Kocaeli Üniversitesi öğrencileri için geliştirilmiş, not ve
+                  kitap paylaşım platformudur. Eğitimde fırsat eşitliği için
+                  paylaşıyoruz.
+                </p>
+                <div class="app-button">
+                  <a href="javascript:void(0)" class="btn">
+                    <i class="lni lni-play-store"></i>
+                    <span class="text">
+                      <span class="small-text">İndirin</span>
+                      Google Play
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-link">
+                <h3>Hızlı Erişim</h3>
+                <ul>
+                  <li><a href="index.html">Ana Sayfa</a></li>
+                  <li><a href="about-us.html">Hakkımızda</a></li>
+                  <li><a href="javascript:void(0)">Duyurular</a></li>
+                  <li><a href="contact.html">İletişim</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-link">
+                <h3>Popüler Bölümler</h3>
+                <ul>
+                  <li>
+                    <a href="javascript:void(0)">Bilişim Sistemleri Müh.</a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)">Biyomedikal Mühendisliği</a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)">Otomotiv Mühendisliği</a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                      >Enerji Sistemleri Mühendisliği</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-contact">
+                <h3>İletişim</h3>
+                <ul>
+                  <li>
+                    <i class="lni lni-map-marker"></i> Kocaeli Üniversitesi,
+                    Umuttepe Kampüsü<br />Teknoloji Fakültesi, B Blok
+                  </li>
+                  <li><i class="lni lni-phone"></i> +90 (262) 303 10 00</li>
+                  <li>
+                    <i class="lni lni-envelope"></i> destek@koupaylasim.com
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="inner">
+            <div class="row">
+              <div class="col-12">
+                <div class="content">
+                  <p class="copyright-text">
+                    © 2025 KOÜNOT - Tasarım: Havva Nur Bülbül
+                    <span style="margin: 0 10px">|</span>
+                    <a
+                      href="admin.html"
+                      style="
+                        color: #888;
+                        font-size: 12px;
+                        text-decoration: none;
+                      "
+                      >Yönetici Girişi</a
+                    >
+                  </p>
+
+                  <ul class="footer-social">
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-facebook-filled"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-twitter-original"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-instagram"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-linkedin-original"></i
+                      ></a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const isLogged = localStorage.getItem("girisYapti");
+        if (isLogged === "true") {
+          document.getElementById("guest-panel").style.display = "none";
+          document.getElementById("user-panel").style.display = "block";
+        } else {
+          document.getElementById("guest-panel").style.display = "block";
+          document.getElementById("user-panel").style.display = "none";
+        }
+      });
+
+      function cikisYap() {
+        localStorage.removeItem("girisYapti");
+        location.reload();
+      }
+
+      function sayfaDegis(sayfaNo) {
+        document.getElementById("duyuru-page-1").style.display = "none";
+        document.getElementById("duyuru-page-2").style.display = "none";
+
+        document.getElementById("btn-1").classList.remove("active");
+        document.getElementById("btn-2").classList.remove("active");
+
+        if (sayfaNo === 1) {
+          document.getElementById("duyuru-page-1").style.display = "flex";
+          document.getElementById("btn-1").classList.add("active");
+        } else {
+          document.getElementById("duyuru-page-2").style.display = "flex";
+          document.getElementById("btn-2").classList.add("active");
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>

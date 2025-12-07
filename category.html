@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html class="no-js" lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>İlanlar ve Notlar - KOÜNOT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="assets/images/favicon.svg"
+    />
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/LineIcons.2.0.css" />
+    <link rel="stylesheet" href="assets/css/animate.css" />
+    <link rel="stylesheet" href="assets/css/tiny-slider.css" />
+    <link rel="stylesheet" href="assets/css/glightbox.min.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <style>
+        .single-grid {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid #eee;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%; 
+        }
+        
+        .single-grid:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .single-grid .image {
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .single-grid .image img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .single-grid .content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .single-grid .content .title a {
+            color: #333;
+            font-weight: 600;
+            font-size: 15px; 
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+  </head>
+
+  <body>
+    <div class="preloader">
+      <div class="preloader-inner">
+        <div class="preloader-icon">
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+<header class="header navbar-area">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-12">
+            <div class="nav-inner">
+              <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="index.html">
+                  <img
+                    src="assets/images/logo/kounot.png"
+                    alt="KOÜNOT"
+                    style="width: 150px"
+                  />
+                </a>
+                <button
+                  class="navbar-toggler mobile-menu-btn"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#navbarSupportedContent"
+                  aria-controls="navbarSupportedContent"
+                  aria-expanded="false"
+                  aria-label="Toggle navigation"
+                >
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                  <span class="toggler-icon"></span>
+                </button>
+                <div
+                  class="collapse navbar-collapse sub-menu-bar"
+                  id="navbarSupportedContent"
+                >
+                  <ul id="nav" class="navbar-nav me-auto">
+                    <li class="nav-item">
+                      <a
+                        class="active"
+                        href="index.html"
+                        aria-label="Toggle navigation"
+                        >Ana Sayfa</a
+                      >
+                    </li>
+                    <li class="nav-item">
+                      <a class="dd-menu collapsed" href="javascript:void(0)" data-bs-toggle="collapse" data-bs-target="#submenu-bolumler">Bölümler</a>
+                     <ul class="sub-menu collapse" id="submenu-bolumler">
+                         <li class="nav-item"><a href="category.html">Tüm İlanlar</a></li>
+                         <li class="nav-item"><a href="category.html?bolum=Bilişim Sistemleri Müh.">Bilişim Sistemleri Müh.</a></li>
+                          <li class="nav-item"><a href="category.html?bolum=Biyomedikal Mühendisliği">Biyomedikal Mühendisliği</a></li>
+                         <li class="nav-item"><a href="category.html?bolum=Otomotiv Mühendisliği">Otomotiv Mühendisliği</a></li>
+                        <li class="nav-item"><a href="category.html?bolum=Enerji Sistemleri Müh.">Enerji Sistemleri Müh.</a></li>
+                    </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about-us.html" aria-label="Toggle navigation">Hakkımızda</a>
+                    </li>
+  
+                    <li class="nav-item"><a href="contact.html">İletişim</a></li>
+                  </ul>
+                </div>
+
+                <div class="login-button" id="guest-panel">
+                  <ul>
+                    <li>
+                      <a href="login.html"
+                        ><i class="lni lni-enter"></i> Giriş Yap</a
+                      >
+                    </li>
+                    <li>
+                      <a href="register.html"
+                        ><i class="lni lni-user"></i> Kayıt Ol</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="login-button" id="user-panel" style="display: none">
+                  <ul>
+                    <li>
+                      <a
+                        href="javascript:void(0)"
+                        style="color: #008241; font-weight: bold"
+                      >
+                        <i class="lni lni-user"></i> Merhaba, Öğrenci
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="javascript:void(0)"
+                        onclick="cikisYap()"
+                        style="color: #dc3545"
+                      >
+                        <i class="lni lni-exit"></i> Çıkış
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="button header-button">
+                  <a href="post-item.html" class="btn" style="background-color: #004221;">İlan/Not Ekle</a>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  
+  <div class="breadcrumbs">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 col-md-6 col-12">
+                    <div class="breadcrumbs-content">
+                        <h1 class="page-title" id="sayfa-basligi">Tüm İlanlar</h1>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-12">
+                    <ul class="breadcrumb-nav">
+                        <li><a href="index.html">Ana Sayfa</a></li>
+                        
+                        <li id="breadcrumb-orta"><a href="category.html">İlanlar</a></li>
+                        
+                        <li id="breadcrumb-son" style="display: none;"></li> 
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="category-page section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3 col-md-4 col-12">
+            <div class="category-sidebar">
+              <div class="single-widget search">
+                <h3>Ara</h3>
+                <form action="#">
+                  <input type="text" placeholder="Ders adı veya kod..." />
+                  <button type="submit">
+                    <i class="lni lni-search-alt"></i>
+                  </button>
+                </form>
+              </div>
+
+              <div class="single-widget">
+                <h3>Bölümler</h3>
+                <ul class="list">
+                  <li>
+                    <a href="javascript:void(0)"
+                      >Bilişim Sistemleri Müh. <span>(12)</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                      >Yazılım Mühendisliği <span>(8)</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                      >Bilgisayar Mühendisliği <span>(15)</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                      >Elektrik Mühendisliği <span>(5)</span></a
+                    >
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                      >Endüstri Mühendisliği <span>(10)</span></a
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <div class="single-widget range">
+                <h3>Kaynak Türü</h3>
+                <ul class="list">
+                  <li>
+                    <a href="javascript:void(0)"
+                      ><input type="checkbox" checked /> Ders Notu (PDF)</a
+                    >
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                      ><input type="checkbox" /> Ders Kitabı</a
+                    >
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                      ><input type="checkbox" /> Çıkmış Sorular</a
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <div class="single-widget range">
+                <h3>Fiyat Aralığı</h3>
+                <ul class="list">
+                  <li>
+                    <a href="javascript:void(0)"
+                      ><input type="radio" name="price" /> Tümü</a
+                    >
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                      ><input type="radio" name="price" checked /> Ücretsiz</a
+                    >
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)"
+                      ><input type="radio" name="price" /> Ücretli</a
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        <div class="col-lg-9 col-md-8 col-12">
+                    <div class="category-grid-list">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="category-grid-topbar">
+                                    <div class="row align-items-center">
+                                        <div class="col-lg-6 col-md-6 col-12">
+                                            <h3 class="title">Toplam 12 İlan Bulundu</h3>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-12">
+                                            <nav>
+                                                <div class="nav nav-tabs" role="tablist">
+                                                    <button class="nav-link active"><i class="lni lni-grid-alt"></i></button>
+                                                    <button class="nav-link"><i class="lni lni-list"></i></button>
+                                                </div>
+                                            </nav>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="tab-content" id="nav-tabContent">
+                                    <div class="tab-pane fade show active" id="nav-grid" role="tabpanel">
+                                        
+                                        <div class="row" id="sayfa1">
+                                            
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=600&auto=format&fit=crop" alt="#"></a>
+                                                        <div class="author"><p class="sale">Paylaşım</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">Bilişim Sis.</a>
+                                                            <h3 class="title"><a href="item-details.html">Algoritma ve Programlama 1</a></h3>
+                                                            <p class="update-time">2 saat önce</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">Ücretsiz</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=600&auto=format&fit=crop" alt="#"></a>
+                                                        <div class="author"><p class="sale">Satılık</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">Yazılım Müh.</a>
+                                                            <h3 class="title"><a href="item-details.html">Clean Code Kitabı (Temiz)</a></h3>
+                                                            <p class="update-time">Dün</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">150₺</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=600" alt="#"></a>
+                                                        <div class="author"><p class="sale">Paylaşım</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">Bilgisayar Müh.</a>
+                                                            <h3 class="title"><a href="item-details.html">Fizik 2 Çıkmış Sorular (2023)</a></h3>
+                                                            <p class="update-time">3 gün önce</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">Ücretsiz</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=600&auto=format&fit=crop" alt="#"></a>
+                                                        <div class="author"><p class="sale">Paylaşım</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">Bilişim Sis.</a>
+                                                            <h3 class="title"><a href="item-details.html">Veri Tabanı Yönetimi Notları</a></h3>
+                                                            <p class="update-time">4 gün önce</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">Ücretsiz</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=600&auto=format&fit=crop" alt="#"></a>
+                                                        <div class="author"><p class="sale">Satılık</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">Endüstri Müh.</a>
+                                                            <h3 class="title"><a href="item-details.html">Matematik 1 (Thomas Calculus)</a></h3>
+                                                            <p class="update-time">5 gün önce</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">300₺</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=600&auto=format&fit=crop" alt="#"></a>
+                                                        <div class="author"><p class="sale">Paylaşım</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">Yazılım Müh.</a>
+                                                            <h3 class="title"><a href="item-details.html">Web Tasarımı Proje Örneği</a></h3>
+                                                            <p class="update-time">1 hafta önce</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">Ücretsiz</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row" id="sayfa2" style="display: none;">
+                                            
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=600&auto=format&fit=crop" alt="#"></a>
+                                                        <div class="author"><p class="sale">Paylaşım</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">İnşaat Müh.</a>
+                                                            <h3 class="title"><a href="item-details.html">Mukavemet 1 Ders Notları</a></h3>
+                                                            <p class="update-time">Dün</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">Ücretsiz</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600&auto=format&fit=crop" alt="#"></a>
+                                                        <div class="author"><p class="sale">Paylaşım</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">Elektronik Müh.</a>
+                                                            <h3 class="title"><a href="item-details.html">Devre Teorisi Soru Bankası</a></h3>
+                                                            <p class="update-time">2 gün önce</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">Ücretsiz</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=600&auto=format&fit=crop" alt="#"></a>
+                                                        <div class="author"><p class="sale">Satılık</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">Makine Müh.</a>
+                                                            <h3 class="title"><a href="item-details.html">Termodinamik Kitabı (Çengel)</a></h3>
+                                                            <p class="update-time">3 gün önce</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">400₺</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=600&auto=format&fit=crop" alt="#"></a>
+                                                        <div class="author"><p class="sale">Paylaşım</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">Hazırlık</a>
+                                                            <h3 class="title"><a href="item-details.html">İngilizce Hazırlık Kitapları (Set)</a></h3>
+                                                            <p class="update-time">1 hafta önce</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">100₺</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1623039405147-547794f92e9e?q=80&w=600&auto=format&fit=crop" alt="#"></a>
+                                                        <div class="author"><p class="sale">Paylaşım</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">Tıp Müh.</a>
+                                                            <h3 class="title"><a href="item-details.html">Anatomi Ders Notları (Renkli)</a></h3>
+                                                            <p class="update-time">1 hafta önce</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">Ücretsiz</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-lg-4 col-md-6 col-12 mb-4 d-flex align-items-stretch">
+                                                <div class="single-grid">
+                                                    <div class="image">
+                                                        <a href="item-details.html" class="thumbnail"><img src="https://images.unsplash.com/photo-1542831371-d531d36971e6?q=80&w=600&auto=format&fit=crop" alt="#"></a>
+                                                        <div class="author"><p class="sale">Paylaşım</p></div>
+                                                    </div>
+                                                    <div class="content">
+                                                        <div class="top-content">
+                                                            <a href="javascript:void(0)" class="tag">Bilişim Sis.</a>
+                                                            <h3 class="title"><a href="item-details.html">Veri Madenciliği Vize Notları</a></h3>
+                                                            <p class="update-time">2 hafta önce</p>
+                                                        </div>
+                                                        <div class="bottom-content"><p class="price">Ücretsiz</p></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="pagination left">
+                                                    <ul class="pagination-list">
+                                                        <li class="active" id="btn-page-1"><a href="javascript:void(0)" onclick="sayfaDegistir(1)">1</a></li>
+                                                        <li id="btn-page-2"><a href="javascript:void(0)" onclick="sayfaDegistir(2)">2</a></li>
+                                                        <li><a href="javascript:void(0)" onclick="sayfaDegistir(2)"><i class="lni lni-chevron-right"></i></a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <script>
+                                            function sayfaDegistir(sayfaNo) {
+                                            
+                                                document.getElementById('sayfa1').style.display = 'none';
+                                                document.getElementById('sayfa2').style.display = 'none';
+                                                document.getElementById('btn-page-1').classList.remove('active');
+                                                document.getElementById('btn-page-2').classList.remove('active');
+                                                document.getElementById('sayfa' + sayfaNo).style.display = 'flex';
+                                                document.getElementById('btn-page-' + sayfaNo).classList.add('active');
+                                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                                            }
+                                        </script>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    <footer class="footer">
+    <footer class="footer">
+      <div class="footer-top">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer mobile-app">
+                <h3>Hakkımızda</h3>
+                <p style="color: #fff; margin-bottom: 20px">
+                  Kocaeli Üniversitesi öğrencileri için geliştirilmiş, not ve
+                  kitap paylaşım platformudur. Eğitimde fırsat eşitliği için
+                  paylaşıyoruz.
+                </p>
+                <div class="app-button">
+                  <a href="javascript:void(0)" class="btn">
+                    <i class="lni lni-play-store"></i>
+                    <span class="text">
+                      <span class="small-text">İndirin</span>
+                      Google Play
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-link">
+                <h3>Hızlı Erişim</h3>
+                <ul>
+                  <li><a href="index.html">Ana Sayfa</a></li>
+                  <li><a href="about-us.html">Hakkımızda</a></li>
+                  <li><a href="javascript:void(0)">Duyurular</a></li>
+                  <li><a href="contact.html">İletişim</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-link">
+                <h3>Popüler Bölümler</h3>
+                <ul>
+                  <li>
+                    <a href="javascript:void(0)">Bilişim Sistemleri Müh.</a>
+                  </li>
+                  <li><a href="javascript:void(0)">Biyomedikal Mühendisliği</a></li>
+                  <li>
+                    <a href="javascript:void(0)">Otomotiv Mühendisliği</a>
+                  </li>
+                  <li>
+                    <a href="javascript:void(0)">Enerji Sistemleri Mühendisliği</a>
+                  </li>
+              
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-12">
+              <div class="single-footer f-contact">
+                <h3>İletişim</h3>
+                <ul>
+                  <li>
+                    <i class="lni lni-map-marker"></i> Kocaeli Üniversitesi,
+                    Umuttepe Kampüsü<br />Teknoloji Fakültesi, B Blok
+                  </li>
+                  <li><i class="lni lni-phone"></i> +90 (262) 303 10 00</li>
+                  <li>
+                    <i class="lni lni-envelope"></i> destek@koupaylasim.com
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <div class="inner">
+            <div class="row">
+              <div class="col-12">
+                <div class="content">
+                   <p class="copyright-text">
+    © 2025 KOÜNOT - Tasarım: Havva Nur Bülbül 
+    <span style="margin: 0 10px;">|</span> 
+    <a href="admin.html" style="color: #888; font-size: 12px; text-decoration: none;">Yönetici Girişi</a>
+</p>
+                  <ul class="footer-social">
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-facebook-filled"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-twitter-original"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-instagram"></i
+                      ></a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0)"
+                        ><i class="lni lni-linkedin-original"></i
+                      ></a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/tiny-slider.js"></script>
+    <script src="assets/js/glightbox.min.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script>
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const isLogged = localStorage.getItem("girisYapti");
+        if (isLogged === "true") {
+          document.getElementById("guest-panel").style.display = "none";
+          document.getElementById("user-panel").style.display = "block";
+        } else {
+          document.getElementById("guest-panel").style.display = "block";
+          document.getElementById("user-panel").style.display = "none";
+        }
+      });
+      function cikisYap() {
+        localStorage.removeItem("girisYapti");
+        location.reload();
+      }
+    </script>
+   <script>
+
+        document.addEventListener("DOMContentLoaded", function() {
+            console.log("Script çalışmaya başladı...");
+            const urlParams = new URLSearchParams(window.location.search);
+            const hamBolum = urlParams.get('bolum');
+
+            if (hamBolum) {
+
+                const duzgunBolum = decodeURIComponent(hamBolum);
+                console.log("Algılanan Bölüm:", duzgunBolum);
+                const baslik = document.getElementById('sayfa-basligi');
+                const orta = document.getElementById('breadcrumb-orta');
+                const son = document.getElementById('breadcrumb-son');
+                if (baslik && orta && son) {
+                    baslik.textContent = duzgunBolum;
+                    orta.innerHTML = '<a href="javascript:void(0)">Bölümler</a>';
+                    son.style.display = 'inline-block';
+                    son.textContent = duzgunBolum;
+                    son.classList.add('active');
+                }
+            } else {
+                console.log("URL'de bölüm parametresi bulunamadı.");
+            }
+        });
+    </script>
+  </body>
+</html>
